@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Haute Couture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#ffffff',
+                            dark: '#0f1115', 
+                            accent: '#44bd4b' 
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .goro-main-logo {
+            font-size: clamp(5rem, 20vw, 12rem); 
+            letter-spacing: -0.02em;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Smooth hover for luxury items */
+        .img-zoom {
+            overflow: hidden;
+            border-radius: 4px;
+        }
+        .img-zoom img {
+            transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .img-zoom:hover img {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-brand-dark text-gray-900 dark:text-gray-100 transition-colors duration-500 selection:bg-brand-accent selection:text-white">
+
+    <header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-brand-dark/70 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800">
+        <nav class="container mx-auto px-8 py-5 flex items-center justify-between">
+            <a href="home.html" class="text-2xl font-serif font-bold tracking-tighter">GORO</a>
+
+            <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.3em] font-semibold">
+                <a href="#" class="text-brand-accent italic">Discover</a>
+                <a href="collection.html" class="hover:opacity-50 transition-opacity">Collection</a>
+                <a href="contact.html" class="hover:opacity-50 transition-opacity">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <a href="cart.html" class="relative group">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-brand-accent text-white text-[9px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                
+                <button id="themeToggle" class="hover:rotate-12 transition-transform">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="pt-20">
+        
+        <section class="min-h-[80vh] flex flex-col justify-center items-center text-center px-6">
+            <h1 class="goro-main-logo font-serif font-bold text-black dark:text-white leading-[0.8] mb-8 select-none">GORO</h1>
+            <p class="text-xs uppercase tracking-[0.6em] font-light text-gray-400 mb-12">Bhutan &bull; Thimphu</p>
+            <div class="h-24 w-[1px] bg-gradient-to-b from-brand-accent to-transparent"></div>
+        </section>
+
+        <section class="container mx-auto px-8 py-32">
+            <div class="flex flex-col md:flex-row justify-between items-baseline mb-20 gap-4">
+                <h2 class="text-4xl md:text-6xl font-serif italic">The Collection</h2>
+                <a href="collection.html" class="text-[10px] uppercase tracking-widest border-b border-brand-accent pb-2 hover:text-brand-accent transition-colors">View All Works</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                <div class="md:col-span-7 reveal">
+                    <a href="collection.html#handbag" class="img-zoom block">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=1200&auto=format&fit=crop" alt="Luxury Handbag" class="w-full aspect-[4/5] object-cover">
+                    </a>
+                    <div class="mt-6">
+                        <span class="text-[10px] uppercase tracking-widest text-brand-accent font-bold">Limited Edition</span>
+                        <h3 class="text-2xl font-serif mt-2 italic">The Noir Sculpt Tote</h3>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 space-y-24 mt-20">
+                    <div class="reveal">
+                        <a href="collection.html#minibag" class="img-zoom block">
+                            <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?q=80&w=800&auto=format&fit=crop" alt="Mini Bag" class="w-full aspect-square object-cover">
+                        </a>
+                        <h3 class="text-xl font-serif mt-6">Essential Pouchette</h3>
+                    </div>
+                    <div class="reveal">
+                        <a href="collection.html#womanshoe" class="img-zoom block">
+                            <img src="https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?q=80&w=800&auto=format&fit=crop" alt="Luxury Shoes" class="w-full aspect-[3/4] object-cover">
+                        </a>
+                        <h3 class="text-xl font-serif mt-6">Suede Orchid Stiletto</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gray-50 dark:bg-white/5 py-32 px-8">
+            <div class="container mx-auto">
+                <div class="max-w-4xl mx-auto text-center mb-24">
+                    <h2 class="text-xs uppercase tracking-[0.5em] text-gray-400 mb-6">Art of Giving</h2>
+                    <p class="text-3xl md:text-5xl font-serif leading-tight italic">“Luxury is in each detail.”</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <a href="collection.html#gift-him" class="relative group block aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507680434567-5739c80be1ac?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <p class="text-[10px] uppercase tracking-widest mb-2">Curated</p>
+                            <h4 class="text-2xl font-serif">Gift Him</h4>
+                        </div>
+                    </a>
+
+                    <a href="collection.html#gift-her" class="relative group block aspect-[16/10] overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=1200&auto=format&fit=crop" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                        <div class="absolute bottom-10 left-10 text-white">
+                            <p class="text-[10px] uppercase tracking-widest mb-2">Signature</p>
+                            <h4 class="text-2xl font-serif">Gift Her</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 border-t border-gray-100 dark:border-gray-800 text-center">
+        <p class="text-[9px] uppercase tracking-[0.5em] text-gray-400">&copy; 2026 GORO Luxury House. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Reveal on scroll logic
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // UI Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        function updateUI() {
+            const countEl = document.getElementById('cart-count');
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            countEl.innerText = cart.length;
+        }
+
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+        updateUI();
+    </script>
+</body>
+</html>

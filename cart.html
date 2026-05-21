@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Shopping Bag</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#ffffff',
+                            dark: '#1a1f26', 
+                            accent: '#44bd4b' 
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-brand-dark text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen font-sans">
+
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-brand-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="home.html" class="text-3xl font-serif font-bold tracking-tight">GORO</a>
+            </div>
+
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-[0.2em] font-bold">
+                <a href="home.html" class="hover:text-brand-accent transition-colors">Discover</a>
+                <a href="collection.html" class="hover:text-brand-accent transition-colors">Collection</a>
+                <a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <a href="cart.html" class="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors text-brand-accent">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-1 right-1 bg-brand-accent text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                
+                <button id="themeToggle" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors focus:outline-none">
+                    <svg id="sunIcon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <h2 class="text-3xl font-serif font-bold mb-10">Your Shopping Bag</h2>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div id="cart-items" class="lg:col-span-8 space-y-8">
+                </div>
+
+            <div class="lg:col-span-4">
+                <div class="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-3xl sticky top-28 border border-gray-100 dark:border-gray-800 shadow-sm">
+                    <h3 class="text-xl font-serif font-bold mb-6">Order Summary</h3>
+                    
+                    <div class="space-y-4 mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500 italic">Shipping (Standard)</span>
+                            <span class="text-brand-accent font-bold uppercase text-[10px] tracking-widest">Complimentary</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-end mb-8">
+                        <span class="text-lg font-serif font-bold">Total</span>
+                        <span id="cart-total" class="text-2xl font-bold text-brand-accent">$0.00</span>
+                    </div>
+
+                    <button onclick="handleCheckout()" class="w-full bg-brand-accent hover:bg-green-600 text-white font-bold py-4 rounded-xl uppercase tracking-widest transition-all shadow-lg active:scale-95">
+                        Checkout Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-100 dark:border-gray-800 py-12 text-center mt-20">
+        <p class="text-[10px] uppercase tracking-widest text-gray-400">&copy; 2026 GORO Luxury. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // FUNCTION TO RENDER THE CART FROM LOCALSTORAGE
+        function renderCart() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const countEl = document.getElementById('cart-count');
+            
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            countEl.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-24">
+                        <p class="text-gray-400 mb-8 font-serif italic text-xl">Your bag is currently empty.</p>
+                        <a href="collection.html" class="inline-block bg-brand-dark dark:bg-white text-white dark:text-brand-dark px-10 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-accent dark:hover:bg-brand-accent dark:hover:text-white transition-all shadow-xl">
+                            Explore Collection
+                        </a>
+                    </div>`;
+                totalEl.innerText = "$0.00";
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                <div class="flex flex-col sm:flex-row items-center gap-8 pb-10 border-b border-gray-100 dark:border-gray-800 group">
+                    <div class="w-32 h-44 bg-gray-50 dark:bg-gray-800 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm group-hover:shadow-md transition-shadow">
+                        <img src="${item.img}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 text-center sm:text-left space-y-2">
+                        <h3 class="text-xl font-serif font-bold">${item.name}</h3>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest">Artisan Quality Selection</p>
+                        <div class="pt-4">
+                            <button onclick="removeFromCart(${index})" class="text-[10px] uppercase font-black text-red-500 hover:text-red-600 transition-colors border-b border-red-500/20 pb-1">
+                                Remove from bag
+                            </button>
+                        </div>
+                    </div>
+                    <div class="text-xl font-bold text-brand-accent">$${item.price}.00</div>
+                </div>`;
+            }).join('');
+            
+            totalEl.innerText = `$${total}.00`;
+        }
+
+        // REMOVE ITEM FUNCTION
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('goroCart', JSON.stringify(cart));
+            renderCart(); // Refresh the list immediately
+        }
+
+        // CHECKOUT NAVIGATION
+        function handleCheckout() {
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            if (cart.length > 0) {
+                window.location.href = 'payment.html';
+            } else {
+                alert("Please add items to your bag before checking out.");
+            }
+        }
+
+        // THEME TOGGLE LOGIC
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        // Initialize theme and render cart
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+
+        renderCart();
+    </script>
+</body>
+</html>

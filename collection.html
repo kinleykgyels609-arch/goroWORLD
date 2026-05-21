@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Collection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { colors: { brand: { light: '#ffffff', dark: '#1a1f26', accent: '#44bd4b', star: '#fbbf24' } }, fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+    <style>
+        .product-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #44bd4b; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-white dark:bg-brand-dark text-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans">
+
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-brand-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="home.html" class="text-3xl font-serif font-bold tracking-tight">GORO</a>
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-[0.2em] font-bold">
+                <a href="home.html" class="hover:text-brand-accent transition-colors">Discover</a>
+                <a href="collection.html" class="text-brand-accent">Collection</a>
+                <a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="cart.html" class="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-1 right-1 bg-brand-accent text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                <button id="themeToggle" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <svg id="sunIcon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            
+            <div class="product-card group">
+                <div class="relative aspect-[3/4] overflow-hidden bg-gray-50 dark:bg-gray-800/50 rounded-2xl mb-4">
+                    <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <button onclick="addToBag('Classic Leather Tote', 240, 'https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?q=80&w=500')" class="absolute bottom-4 left-4 right-4 bg-white dark:bg-gray-900 text-xs font-bold uppercase py-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-xl text-center">Add to Bag</button>
+                </div>
+                <h4 class="font-serif text-lg">Classic Leather Tote</h4>
+                <div class="flex justify-between mt-1 items-center">
+                    <p class="text-brand-accent font-bold text-sm">$240.00</p>
+                    <div class="flex text-brand-star text-xs">★★★★★</div>
+                </div>
+            </div>
+
+            <div class="product-card group">
+                <div class="relative aspect-[3/4] overflow-hidden bg-gray-50 dark:bg-gray-800/50 rounded-2xl mb-4">
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=500" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <button onclick="addToBag('Velvet Midnight Pump', 185, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=500')" class="absolute bottom-4 left-4 right-4 bg-white dark:bg-gray-900 text-xs font-bold uppercase py-3 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-xl text-center">Add to Bag</button>
+                </div>
+                <h4 class="font-serif text-lg">Velvet Midnight Pump</h4>
+                <div class="flex justify-between mt-1 items-center">
+                    <p class="text-brand-accent font-bold text-sm">$185.00</p>
+                    <div class="flex text-brand-star text-xs">★★★★☆</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // ADD TO CART LOGIC
+        function addToBag(name, price, img) {
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            cart.push({ name, price, img });
+            localStorage.setItem('goroCart', JSON.stringify(cart));
+            updateCartCount();
+            alert(name + " added to bag!");
+        }
+
+        function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            document.getElementById('cart-count').innerText = cart.length;
+        }
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+        updateCartCount();
+    </script>
+</body>
+</html>

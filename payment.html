@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Secure Checkout</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#ffffff',
+                            dark: '#1a1f26', 
+                            accent: '#44bd4b' 
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-brand-dark text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen font-sans">
+
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-brand-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center">
+                <a href="home.html" class="text-3xl font-serif font-bold tracking-tight">GORO</a>
+            </div>
+
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-[0.2em] font-bold">
+                <a href="home.html" class="hover:text-brand-accent transition-colors">Discover</a>
+                <a href="collection.html" class="hover:text-brand-accent transition-colors">Collection</a>
+                <a href="contact.html" class="hover:text-brand-accent transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-5">
+                <a href="cart.html" class="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-1 right-1 bg-brand-accent text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                
+                <button id="themeToggle" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full transition-colors focus:outline-none">
+                    <svg id="sunIcon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path></svg>
+                </button>
+
+                <button class="md:hidden p-2">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.75 9h16.5m-16.5 6.75h16.5"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+            
+            <div class="order-2 md:order-1">
+                <h2 class="text-2xl font-serif font-bold mb-8">Payment Details</h2>
+                
+                <form id="paymentForm" class="space-y-6">
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-400 mb-2">Full Name</label>
+                            <input type="text" id="custName" required placeholder="Name on receipt" class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-3 outline-none focus:border-brand-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-400 mb-2">Phone Number</label>
+                            <input type="tel" id="custPhone" required placeholder="+975 17..." class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-3 outline-none focus:border-brand-accent transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-400 mb-2">Email Address</label>
+                            <input type="email" id="custEmail" required placeholder="email@example.com" class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-3 outline-none focus:border-brand-accent transition-colors">
+                        </div>
+
+                        <div class="pt-4">
+                            <div class="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-2xl border-2 border-dashed border-gray-200 dark:border-gray-700">
+                                <label class="block text-[10px] uppercase tracking-[0.2em] font-black text-brand-accent mb-3">Transaction Journal Number</label>
+                                <input type="text" id="journalNumber" required placeholder="Enter M-BOB / Journal No." class="w-full bg-white dark:bg-brand-dark border border-gray-200 dark:border-gray-600 rounded-lg py-3 px-4 outline-none focus:ring-2 focus:ring-brand-accent transition-all">
+                                <p class="text-[10px] text-gray-400 mt-3 italic">Please complete your bank transfer and enter the reference number above to confirm your order.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-accent hover:bg-green-600 text-white font-bold py-4 rounded-xl uppercase tracking-widest transition-all shadow-lg active:scale-95 mt-4">
+                        Confirm Purchase
+                    </button>
+                </form>
+            </div>
+
+            <div class="order-1 md:order-2">
+                <div class="bg-gray-50 dark:bg-gray-800/50 p-8 rounded-3xl sticky top-28 border border-gray-100 dark:border-gray-800">
+                    <h3 class="text-xl font-serif font-bold mb-6">Order Summary</h3>
+                    
+                    <div id="payment-items-list" class="space-y-4 mb-6 max-h-60 overflow-y-auto">
+                        </div>
+
+                    <div class="border-t border-gray-200 dark:border-gray-700 pt-6 mt-6">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500 uppercase text-[10px] tracking-widest font-bold">Total Amount Due</span>
+                            <span id="final-total" class="text-2xl font-bold text-brand-accent">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-100 dark:border-gray-800 py-12 text-center mt-20">
+        <p class="text-[10px] uppercase tracking-widest text-gray-400">&copy; 2026 GORO Luxury. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Load data from LocalStorage
+        function loadSummary() {
+            const listContainer = document.getElementById('payment-items-list');
+            const totalEl = document.getElementById('final-total');
+            const countEl = document.getElementById('cart-count');
+            
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            
+            // Update nav badge
+            countEl.innerText = cart.length;
+
+            if (cart.length === 0) {
+                window.location.href = 'collection.html';
+                return;
+            }
+
+            let total = 0;
+            listContainer.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="flex justify-between items-center text-sm">
+                        <span class="text-gray-600 dark:text-gray-400 truncate pr-4 font-serif">${item.name}</span>
+                        <span class="font-bold">$${item.price}.00</span>
+                    </div>
+                `;
+            }).join('');
+            
+            totalEl.innerText = `$${total}.00`;
+        }
+
+        // Handle Confirmation
+        document.getElementById('paymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const orderData = {
+                customer: document.getElementById('custName').value,
+                journal: document.getElementById('journalNumber').value,
+                total: document.getElementById('final-total').innerText
+            };
+
+            alert(`Thank you, ${orderData.customer}!\nOrder confirmed with Journal No: ${orderData.journal}.\nWe will verify your payment shortly.`);
+            
+            // Clear cart and redirect
+            localStorage.removeItem('goroCart');
+            window.location.href = 'home.html';
+        });
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        
+        loadSummary();
+    </script>
+</body>
+</html>

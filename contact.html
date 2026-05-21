@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Contact Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { light: '#ffffff', dark: '#1a1f26', accent: '#44bd4b' }
+                    },
+                    fontFamily: { serif: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white dark:bg-brand-dark text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen font-sans">
+
+    <header class="sticky top-0 z-50 bg-white/80 dark:bg-brand-dark/80 backdrop-blur-md border-b border-gray-100 dark:border-gray-800">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="home.html" class="text-3xl font-serif font-bold tracking-tight">GORO</a>
+            <div class="hidden md:flex space-x-10 text-xs uppercase tracking-[0.2em] font-bold">
+                <a href="home.html" class="hover:text-brand-accent transition-colors">Discover</a>
+                <a href="collection.html" class="hover:text-brand-accent transition-colors">Collection</a>
+                <a href="contact.html" class="text-brand-accent">Contact</a>
+            </div>
+            <div class="flex items-center space-x-5">
+                <a href="cart.html" class="relative p-2 rounded-full transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"></path></svg>
+                    <span id="cart-count" class="absolute top-1 right-1 bg-brand-accent text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-bold">0</span>
+                </a>
+                <button id="themeToggle" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full focus:outline-none">
+                    <svg id="sunIcon" class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"></path></svg>
+                    <svg id="moonIcon" class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"></path></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-16">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <h2 class="text-5xl font-serif font-bold leading-tight">Get in touch.</h2>
+                <p class="text-gray-500 dark:text-gray-400">Message us directly from this page. No external apps required.</p>
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-brand-accent">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <span class="font-medium">kinleykgyels609@gmail.com</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-8 md:p-10 rounded-3xl border border-gray-100 dark:border-gray-800 shadow-xl">
+                <form id="contact-form" class="space-y-6">
+                    <input type="hidden" name="to_email" value="kinleykgyels609@gmail.com">
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-black text-gray-400 mb-2">Full Name</label>
+                        <input name="from_name" type="text" placeholder="Name" required class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-2 outline-none focus:border-brand-accent transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-black text-gray-400 mb-2">Your Email</label>
+                        <input name="from_email" type="email" placeholder="Email" required class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-2 outline-none focus:border-brand-accent transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-widest font-black text-gray-400 mb-2">Message</label>
+                        <textarea name="message" rows="4" placeholder="How can we help?" required class="w-full bg-transparent border-b border-gray-200 dark:border-gray-700 py-2 outline-none focus:border-brand-accent transition-colors resize-none"></textarea>
+                    </div>
+                    <button type="submit" id="submit-btn" class="w-full bg-brand-accent hover:bg-green-600 text-white font-bold py-4 rounded-xl uppercase tracking-widest transition-all active:scale-95">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // 2. Initialize EmailJS
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // REPLACE WITH YOUR PUBLIC KEY
+        })();
+
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            submitBtn.innerText = "Sending...";
+            submitBtn.disabled = true;
+
+            // 3. Send the form data
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                .then(function() {
+                    alert('Success! Your message has been sent directly.');
+                    submitBtn.innerText = "Send Message";
+                    submitBtn.disabled = false;
+                    contactForm.reset();
+                }, function(error) {
+                    alert('Failed to send... please check your keys.');
+                    submitBtn.innerText = "Send Message";
+                    submitBtn.disabled = false;
+                    console.log('FAILED...', error);
+                });
+        });
+
+        // Theme & UI Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        themeToggleBtn.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        function updateCart() {
+            const countEl = document.getElementById('cart-count');
+            let cart = JSON.parse(localStorage.getItem('goroCart')) || [];
+            countEl.innerText = cart.length;
+        }
+
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+        updateCart();
+    </script>
+</body>
+</html>

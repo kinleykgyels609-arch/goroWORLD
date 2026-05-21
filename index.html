@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GORO | Access</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <script>tailwind.config={darkMode:'class',theme:{extend:{colors:{brandGreen:'#44bd4b',darkBg:'#1a1f26'},fontFamily:{serif:['Playfair Display','serif'],sans:['Inter','sans-serif']}}}}</script>
+</head>
+<body class="bg-white dark:bg-darkBg transition-colors duration-500 flex flex-col items-center justify-center min-h-screen p-6 font-sans">
+    <div class="w-full max-w-md text-center">
+        <h1 class="text-black dark:text-white text-7xl font-serif font-bold mb-12 tracking-tighter">GORO</h1>
+        <form class="space-y-4" onsubmit="event.preventDefault(); window.location.href='home.html';">
+            <input type="email" placeholder="Email*" required class="w-full bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg py-4 px-4 focus:ring-2 focus:ring-brandGreen outline-none dark:text-white">
+            <input type="password" placeholder="Password*" required class="w-full bg-transparent border border-gray-300 dark:border-gray-700 rounded-lg py-4 px-4 focus:ring-2 focus:ring-brandGreen outline-none dark:text-white">
+            <button type="submit" class="w-full bg-brandGreen text-white font-bold py-4 rounded-lg uppercase tracking-widest hover:bg-green-600 transition-all">Sign In</button>
+        </form>
+        <button onclick="window.location.href='home.html'" class="w-full mt-4 border-2 border-brandGreen text-brandGreen dark:text-white font-bold py-4 rounded-lg uppercase tracking-widest">Guest Access</button>
+        <button id="themeToggle" class="mt-12 p-3 bg-gray-100 dark:bg-gray-800 rounded-full">🌓</button>
+    </div>
+    <script>
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+        });
+        if (localStorage.theme === 'dark') document.documentElement.classList.add('dark');
+    </script>
+</body>
+</html>
